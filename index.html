@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Fragrances</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#0d0d0d;
+    color:white;
+}
+
+header{
+    background:black;
+    padding:20px;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    color:gold;
+    letter-spacing:3px;
+}
+
+.container{
+    padding:40px 20px;
+    text-align:center;
+}
+
+.product{
+    background:#1a1a1a;
+    margin:20px auto;
+    padding:20px;
+    max-width:350px;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,215,0,0.2);
+}
+
+.product img{
+    width:100%;
+    border-radius:10px;
+}
+
+button{
+    background:gold;
+    color:black;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:none;
+}
+
+.checkout-box{
+    background:#1a1a1a;
+    padding:20px;
+    margin-top:40px;
+    border-radius:10px;
+}
+
+.invoice{
+    background:#111;
+    border:1px solid gold;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    text-align:left;
+}
+
+.invoice h3{
+    color:gold;
+}
+
+.summary-line{
+    display:flex;
+    justify-content:space-between;
+    margin:5px 0;
+}
+
+.total{
+    font-size:18px;
+    font-weight:bold;
+    color:gold;
+}
+</style>
+</head>
+
+<body>
+
+<header>Aura Fragrances</header>
+
+<div class="container">
+
+<!-- PRODUCT 1 -->
+<div class="product">
+<img src="aura.jpg">
+<h2>Aura (Boys)</h2>
+<p>Mint Lime 🍋‍🟩</p>
+<p>Price: 2000 PKR</p>
+<input type="number" min="1" value="1" id="qty1">
+<button onclick="addToCart('Aura',2000,'qty1')">Add To Cart</button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="product">
+<img src="lushrose.jpg">
+<h2>Lush Rose (Girls)</h2>
+<p>Rose 🌹</p>
+<p>Price: 2000 PKR</p>
+<input type="number" min="1" value="1" id="qty2">
+<button onclick="addToCart('Lush Rose',2000,'qty2')">Add To Cart</button>
+</div>
+
+<div class="checkout-box">
+
+<h2>Checkout</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="text" id="address" placeholder="Delivery Address">
+
+<div class="invoice">
+<h3>Invoice Summary</h3>
+
+<div id="invoiceItems"></div>
+
+<div class="summary-line">
+<span>Subtotal</span>
+<span id="subtotal">0 PKR</span>
+</div>
+
+<div class="summary-line">
+<span>Delivery Charges</span>
+<span>200 PKR</span>
+</div>
+
+<hr>
+
+<div class="summary-line total">
+<span>Grand Total</span>
+<span id="grandTotal">0 PKR</span>
+</div>
+
+</div>
+
+<button onclick="placeOrder()">Confirm Order (WhatsApp)</button>
+
+</div>
+
+</div>
+
+<script>
+
+var cart = [];
+var subtotal = 0;
+var delivery = 200;
+
+function addToCart(product, price, qtyId){
+
+    var quantity = parseInt(document.getElementById(qtyId).value);
+    var totalPrice = price * quantity;
+
+    cart.push(product + " x" + quantity);
+    subtotal += totalPrice;
+
+    updateInvoice();
+}
+
+function updateInvoice(){
+
+    document.getElementById("invoiceItems").innerHTML = 
+        cart.map(item => "<div class='summary-line'><span>"+item+"</span></div>").join("");
+
+    document.getElementById("subtotal").innerText = subtotal + " PKR";
+
+    var grand = subtotal + delivery;
+    document.getElementById("grandTotal").innerText = grand + " PKR";
+}
+
+function placeOrder(){
+
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var address = document.getElementById("address").value;
+
+    var grand = subtotal + delivery;
+
+    var message = "🧾 New Order - Aura Fragrances%0A"
+    + "Name: " + name + "%0A"
+    + "Phone: " + phone + "%0A"
+    + "Address: " + address + "%0A"
+    + "Products: " + cart.join(", ") + "%0A"
+    + "Subtotal: " + subtotal + " PKR%0A"
+    + "Delivery: 200 PKR%0A"
+    + "Grand Total: " + grand + " PKR";
+
+    var whatsappNumber = "923243726256";
+
+    window.open("https://wa.me/" + whatsappNumber + "?text=" + message, "_blank");
+}
+
+</script>
+
+</body>
+</html>
+  
